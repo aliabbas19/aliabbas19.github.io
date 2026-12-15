@@ -1,0 +1,36 @@
+# Ali Abbas
+
+> Ali Abbas (علي عباس) is a software engineer based in Karbala, Iraq, working with clients remotely worldwide. He builds Flutter mobile apps for Android and iOS, websites and web apps, desktop software, and offline-first cashier (POS) systems, with full Arabic and English (right-to-left) support.
+
+- Website: https://aliabbas19.github.io/
+- Contact: WhatsApp +964 785 487 0424 (https://wa.me/9647854870424), email ali.abbas.it630@gmail.com
+- LinkedIn: https://www.linkedin.com/in/aliabbas24/
+- GitHub: https://github.com/aliabbas19
+- Languages: Arabic (native), English (professional)
+
+## Services
+
+- Mobile apps: Flutter, Dart, Riverpod 2, Supabase. Published to Google Play and the App Store.
+- Websites and web apps: React, Next.js, Laravel, Node.js, REST APIs with JWT.
+- Desktop software: Flutter Desktop, Python, SQLite, Drift. Archiving, records and internal tools.
+- Cashier and POS systems: offline-first, Arabic 80 mm thermal receipts (ESC/POS), A4 invoices, stock, customer debts, multi-station sync over USB or LAN, scale integration.
+- Also: backend and APIs, data analysis and dashboards, network and firewall setup (OPNsense).
+
+## Experience
+
+- Software Engineer, ThetaLook (contract, remote), Oct 2026 to present. ThetaLook is an AI beauty and skincare app live on Google Play and the App Store.
+- Head of Mobile & Web Development, Iraq Tech (Karbala), Oct 2025 to Jun 2026.
+- Freelance software engineer, Jan 2022 to Mar 2026.
+- BSc in Information Technology, University of Karbala, 2022 to 2026.
+
+## Selected projects
+
+- Perfume POS & ERP: offline-first point-of-sale and inventory system for a wholesale perfume business in Baghdad's Shorja market.
+- ThetaLook: Flutter app with AI skin analysis, shop and community.
+- Data analytics pipeline: FastAPI, PostgreSQL, Pandas, Next.js dashboard over 10,000+ e-commerce records.
+- Smart firewall dashboard on OPNsense with an Arabic interface.
+- Electronic archiving system for a health centre.
+
+## Optional
+
+- CV (PDF): https://aliabbas19.github.io/Ali_Abbas_CV.pdf
