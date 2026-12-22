@@ -152,7 +152,7 @@ PROJECTS = [
 
 STEPS = [
  (('الفكرة', 'Brief'), ('مكالمة أو محادثة واتساب نحدد بيها شنو لازم يسوي البرنامج، منو يستخدمه وشوكت تحتاجه.', "A call or WhatsApp chat to pin down what the software must do, who will use it and when it's needed.")),
- (('التخطيط والتصميم', 'Plan and design'), ('نتفق على الشاشات والبيانات ونطاق عمل مكتوب ويا الكلفة، قبل ما أكتب أي كود.', 'We agree on the screens, the data and a written scope with a cost before I write any code.')),
+ (('التخطيط والتصميم', 'Plan and design'), ('نتفق على الشاشات والبيانات ونطاق عمل مكتوب ويا الكلفة، قبل ما أكتب أي كود. الاستشارة الأولى وخطة المشروع مجاناً، وتدفع بس إذا قررنا نبدأ.', 'We agree on the screens, the data and a written scope with a cost before I write any code. The first consultation and the project plan are free, and you pay only if we decide to start.')),
  (('التنفيذ', 'Build'), ('توصلك نسخ تجربها بنفسك أول بأول، حتى الملاحظات تجي بوقت مبكر مو بالأخير.', 'You get versions to try yourself along the way, so changes happen early instead of at the end.')),
  (('الإطلاق والدعم', 'Launch and support'), ('نشر على المتجر أو تنصيب بموقعك، شرح لفريقك، وإصلاحات بعد التشغيل.', 'Store release or on-site install, a walkthrough for your team, and fixes after go-live.')),
 ]
@@ -176,7 +176,7 @@ CERTS = [('Ethical Hacker, Cisco', '2025'), ('Network Support and Security, Cisc
 
 FAQ = [
  (('وين تشتغل؟', 'Where do you work?'), ('أنا في كربلاء، وأشتغل ويا عملاء داخل العراق وعن بُعد من أي مكان.', 'I am based in Karbala and work with clients across Iraq and remotely anywhere.')),
- (('شكد يكلف المشروع؟', 'How much does a project cost?'), ('تعتمد على اللي تحتاجه. بعد أول محادثة نتفق على نطاق عمل مكتوب مع الكلفة، قبل ما أكتب أي كود.', 'It depends on what you need. After the first conversation we agree on a written scope with the cost, before I write any code.')),
+ (('شكد يكلف المشروع؟', 'How much does a project cost?'), ('تعتمد على اللي تحتاجه. الاستشارة الأولى وخطة المشروع مجاناً، وبعدها نتفق على نطاق عمل مكتوب مع الكلفة. تدفع بس إذا قررنا نبدأ.', 'It depends on what you need. The first consultation and the project plan are free, then we agree on a written scope with the cost. You pay only if we decide to start.')),
  (('منو راح يشتغل على مشروعي؟', 'Who will work on my project?'), ('أنا. الواجهة والكود وقاعدة البيانات والإطلاق أشتغلها بنفسي، فتتعامل ويا شخص واحد من البداية للنهاية.', 'I will. I handle the interface, the code, the database and the launch myself, so you deal with one person throughout.')),
  (('شنو يصير بعد التسليم؟', 'What happens after delivery?'), ('أشرح النظام لفريقك وأصلح المشاكل اللي تظهر بعد التشغيل.', 'I walk your team through the system and fix issues that come up after go-live.')),
 ]
