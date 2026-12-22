@@ -24,8 +24,8 @@ SERVICES = {
   ],
   case_h=('تاجر عطور بالجملة في الشورجة', 'A perfume wholesaler in Shorja, Baghdad'),
   case=[
-   ('تجارة العطور بالجملة تبيع بالكيلو وبالنص وبالربع وبأحجام المليلتر، والسعر بالدولار، والزبون أحياناً عليه حساب سابق. لهذا انبنت شاشة البيع حول هالتفاصيل بدل قالب جاهز.',
-    'Wholesale perfume sells by the kilo, the half, the quarter and by millilitre sizes, priced in dollars, often to customers who already carry a balance. The checkout screen was built around those details instead of a ready-made template.'),
+   ('كان يشتغل ورقي ويسجل بالإكسل. تجارة العطور بالجملة تبيع بالكيلو وبالنص وبالربع وبأحجام المليلتر، والسعر بالدولار، والزبون أحياناً عليه حساب سابق. لهذا انبنت شاشة البيع حول هالتفاصيل بدل قالب جاهز.',
+    'He used to work on paper and keep records in Excel. Wholesale perfume sells by the kilo, the half, the quarter and by millilitre sizes, priced in dollars, often to customers who already carry a balance. The checkout screen was built around those details instead of a ready-made template.'),
    ('الكاشير يبحث بالاسم أو الكود، يختار الحجم، ويطبع الوصل باختصارات لوحة المفاتيح. الحساب السابق والواصل والباقي بالذمة كلها ظاهرة بنفس الشاشة.',
     'The cashier searches by name or code, picks a size and prints with keyboard shortcuts. The previous balance, the amount paid and what is still owed all sit on the same screen.'),
   ],
@@ -180,3 +180,45 @@ FAQ = [
  (('منو راح يشتغل على مشروعي؟', 'Who will work on my project?'), ('أنا. الواجهة والكود وقاعدة البيانات والإطلاق أشتغلها بنفسي، فتتعامل ويا شخص واحد من البداية للنهاية.', 'I will. I handle the interface, the code, the database and the launch myself, so you deal with one person throughout.')),
  (('شنو يصير بعد التسليم؟', 'What happens after delivery?'), ('أشرح النظام لفريقك وأصلح المشاكل اللي تظهر بعد التشغيل.', 'I walk your team through the system and fix issues that come up after go-live.')),
 ]
+
+# ---------- قصة نظام الشورجة / the Shorja story ----------
+STORY = dict(
+ slug='cashier-system/shorja-perfume-wholesaler',
+ crumb=('قصة نظام الشورجة', 'The Shorja system'),
+ title=('من الإكسل إلى نظام كاشير: تاجر عطور في الشورجة | علي عباس', 'From Excel to POS: A Baghdad Perfume Wholesaler | Ali Abbas'),
+ desc=('كيف انتقل تاجر عطور بالجملة في الشورجة ببغداد من الورق والإكسل إلى نظام كاشير يتزامن ويا المخزن، وليش كانت الطابعة أصعب جزء.', 'How a perfume wholesaler in Shorja, Baghdad moved from paper and Excel to a cashier system synced with the warehouse, and why the printer was the hard part.'),
+ h1=('من الورق والإكسل إلى نظام كاشير واحد', 'From paper and Excel to one cashier system'),
+ lead=('تاجر عطور بالجملة في سوق الشورجة ببغداد. كان يشتغل ورقي ويسجل بالإكسل، وهسه البيع والمخزون والديون بنظام واحد.',
+       'A perfume wholesaler in the Shorja market, Baghdad. He worked on paper and kept records in Excel. Now sales, stock and customer debts live in one system.'),
+ ba_h=('شنو تغير عنده', 'What changed for him'),
+ ba=[
+  (('الفاتورة', 'Invoice'), ('ورقية', 'On paper'), ('تنطبع بالعربي من النظام، وصل 80 ملم أو فاتورة A4', 'Printed in Arabic from the system, as an 80 mm receipt or an A4 invoice')),
+  (('التسجيل', 'Records'), ('بالإكسل', 'In Excel'), ('الفاتورة تحدّث المخزون ودين الزبون بنفس اللحظة', 'The invoice updates the stock and the customer balance at the same moment')),
+  (('مكان البيانات', 'Where data lives'), ('بين الورق والإكسل', 'Split between paper and Excel'), ('مرتبة كلها على حاسبة المخزن الرئيسية', 'All in order on the main warehouse computer')),
+ ],
+ ba_p=('الشغل صار أسرع، والمحطات تتزامن وحدها ويا المخزن.', 'Work got faster, and the stations stay in sync with the warehouse.'),
+ pr_h=('أصعب شي كان الطابعة', 'The hard part was the printer'),
+ pr=[
+  ('مو قاعدة البيانات ولا المزامنة. التاجر ما كال شنو نوع طابعته، والطابعات الحرارية مو كلها تفهم العربي بنفس الطريقة. الحروف تطلع مقطعة، أو معكوسة، أو رموز.',
+   "Not the database, not the sync. The client had not said which printer he owned, and thermal printers do not all handle Arabic the same way. Letters can come out disconnected, reversed or as symbols."),
+  ('الحل كان طباعة ESC/POS مكتوبة خصيصاً لهذا النظام، حتى يطلع الوصل بالعربي من اليمين لليسار على ورق 80 ملم.',
+   'The answer was ESC/POS printing written specifically for this system, so the receipt comes out in Arabic, right to left, on 80 mm paper.'),
+  ('إذا تريد نظام كاشير، دزلي نوع الطابعة من أول رسالة. تلكاه عادةً على لاصق أسفل الطابعة، وصورة منه تكفي.',
+   'If you want a cashier system, send me the printer model in your first message. It is usually on a sticker underneath, and a photo of it is enough.'),
+ ],
+ slip_note=('رسم توضيحي للوصل ببيانات تجريبية', 'Illustration of the receipt, with sample data'),
+ sy_h=('ليش ما تتكرر الفواتير', 'Why invoices never double up'),
+ sy=[
+  ('كل محطة كاشير تبيع على قاعدة بيانات داخل جهازها، فما تنتظر الشبكة ولا الإنترنت. بعدها تتزامن ويا باقي المحطات عبر USB أو الشبكة المحلية، والنقل مشفّر.',
+   'Each cashier station sells on a database inside its own machine, so it never waits for the network or the internet. It then syncs with the other stations over USB or the local network, and the transfer is encrypted.'),
+  ('إذا وصلت نفس الفاتورة مرتين، تنحسب مرة وحدة. والفاتورة والمخزون ودين الزبون ينحفظون سوا، يا كلهم يا ولا واحد. فلو انطفت الكهرباء بنص العملية، ما يبقى رقم ناقص.',
+   'If the same invoice arrives twice, it counts once. The invoice, the stock and the customer balance are saved together, all or nothing, so a power cut halfway through does not leave a number missing.'),
+ ],
+ ask_h=('شغلك يشبه شغله؟', 'Does your shop work like his?'),
+ ask_p=('دزلي هاي الأربعة وأكدر أعطيك جواب واضح من أول محادثة:', 'Send me these four and I can give you a clear answer in the first conversation:'),
+ ask=[('نوع الطابعة، أو صورة من اللاصق اللي أسفلها', 'The printer model, or a photo of the sticker underneath'),
+      ('كم محطة كاشير تحتاج', 'How many cashier stations you need'),
+      ('إذا عندك ميزان تريد تربطه', 'Whether you have a scale to connect'),
+      ('شلون تسجل المبيعات والديون هسه', 'How you record sales and debts today')],
+ more=('اقرأ القصة كاملة', 'Read the full story'),
+)
