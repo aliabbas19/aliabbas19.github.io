@@ -136,7 +136,7 @@ def service(p, k):
 def home(lang):
     p = Page(lang); t, L = p.t, p.L
     graph = [person(p), {'@type': 'WebSite', '@id': BASE + '#site', 'url': BASE, 'name': 'Ali Abbas', 'alternateName': 'علي عباس', 'inLanguage': ['ar', 'en'], 'publisher': {'@id': BASE + '#ali'}},
-             {'@type': 'ProfilePage', 'url': BASE + p.path, 'name': t(HOME['title']), 'inLanguage': lang, 'dateModified': TODAY, 'isPartOf': {'@id': BASE + '#site'}, 'mainEntity': {'@id': BASE + '#ali'}}] + [service(p, k) for k in ORDER]
+             {'@type': 'ProfilePage', 'url': BASE + p.path, 'name': t(HOME['title']), 'inLanguage': lang, 'dateModified': f'{TODAY}T12:00:00+03:00', 'isPartOf': {'@id': BASE + '#site'}, 'mainEntity': {'@id': BASE + '#ali'}}] + [service(p, k) for k in ORDER]
     o = p.head(t(HOME['title']), t(HOME['desc']), f'home-{lang}', graph) + p.header()
     first = SERVICES['pos']
     o += f'''<main id="main">
@@ -213,8 +213,8 @@ def svc(lang, k):
 
 def story(lang):
     p = Page(lang, 'story'); v = STORY; t, L = p.t, p.L
-    pub = '2026-12-22'
-    graph = [person(p), {'@type': 'Article', 'headline': t(v['h1']), 'description': t(v['desc']), 'inLanguage': lang, 'url': BASE + p.path, 'mainEntityOfPage': BASE + p.path, 'image': [BASE + 'work/pos-screen.webp', BASE + f'assets/og/shorja-story-{lang}.jpg'], 'datePublished': pub, 'dateModified': TODAY, 'author': {'@id': BASE + '#ali'}, 'publisher': {'@id': BASE + '#ali'}, 'about': {'@id': f'{BASE}{path(lang, "pos")}#service'}},
+    pub = '2026-12-22T12:00:00+03:00'
+    graph = [person(p), {'@type': 'Article', 'headline': t(v['h1']), 'description': t(v['desc']), 'inLanguage': lang, 'url': BASE + p.path, 'mainEntityOfPage': BASE + p.path, 'image': [BASE + 'work/pos-screen.webp', BASE + f'assets/og/shorja-story-{lang}.jpg'], 'datePublished': pub, 'dateModified': f'{TODAY}T12:00:00+03:00', 'author': {'@id': BASE + '#ali'}, 'publisher': {'@id': BASE + '#ali'}, 'about': {'@id': f'{BASE}{path(lang, "pos")}#service'}},
              service(p, 'pos'),
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate([(L('الرئيسية', 'Home'), path(lang)), (t(SERVICES['pos']['plural']), path(lang, 'pos')), (t(v['crumb']), p.path)], 1)]}]
     paras = lambda k: ''.join(f'<p>{t(x)}</p>' for x in v[k])
