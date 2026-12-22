@@ -99,7 +99,7 @@ h3{font-size:clamp(22px,2vw,27px);line-height:1.25;font-weight:620;letter-spacin
 .slot{position:relative;z-index:2;height:26px;border-radius:13px;background:#070d33;box-shadow:inset 0 3px 0 #000,0 1px 0 rgba(255,255,255,.22)}
 .feed{overflow:hidden;margin:-13px 16px 0;padding-bottom:26px;filter:drop-shadow(0 16px 18px rgba(4,9,45,.34))}
 .paper{background:var(--paper);color:var(--paper-ink);padding:48px 26px 26px;font-size:16px;line-height:1.75;position:relative}
-.paper::after{content:"";position:absolute;inset:100% 0 auto;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='9'%3E%3Cpath d='M0 0h17L8.5 9Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;margin-top:-.5px}
+.paper::after{content:"";position:absolute;inset:100% 0 auto;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='9'%3E%3Cpath d='M0 0h17L8.5 9Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;margin-top:-1px}
 .js .paper{animation:print 1.5s steps(26) .25s both}
 .js .paper.fed{animation:none}
 @keyframes print{from{transform:translateY(-101%)}to{transform:none}}
