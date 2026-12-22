@@ -139,7 +139,7 @@ def home(lang):
     o += f'''<main id="main">
 <section class="hero"><div class="wrap">
 <div class="hero-t">
-<h1><b>{L('علي عباس', 'Ali Abbas')}</b><span>{t(HOME['role'])}</span></h1>
+<h1><b>{L('علي عباس', 'Ali Abbas')}</b> <span>{t(HOME['role'])}</span></h1>
 <fieldset class="pick"><legend>{L('شنو تحتاج؟ اختار ويطلعلك الوصل', 'What do you need? Pick, and your receipt prints')}</legend>{p.chips('pos')}</fieldset>
 <div class="go"><a class="btn gold wa" href="https://wa.me/9647854870424">{L('أرسل الطلب على واتساب', 'Send it on WhatsApp')}</a><a class="btn ghost" href="#work">{L('شوف الأعمال', 'See the work')}</a></div>
 </div>
