@@ -13,13 +13,15 @@ BASE = 'https://aliabbas19.github.io/'
 TODAY = datetime.date.today().isoformat()
 PHONE = '+9647854870424'; MAIL = 'ali.abbas.it630@gmail.com'
 GP = 'https://play.google.com/store/apps/details?id=com.greenstorm.thetalook'; AS = 'https://apps.apple.com/app/id6765642789'
+GOOGLE = 'https://www.google.com/maps?cid=9435561757069539413'
 SOCIAL = [('LinkedIn', 'https://www.linkedin.com/in/aliabbas24/'), ('GitHub', 'https://github.com/aliabbas19'), ('Instagram', 'https://www.instagram.com/ali_abbas_2_/'), ('TikTok', 'https://www.tiktok.com/@ali_abbas_2_')]
 QR = segno.make('https://wa.me/9647854870424', error='m').svg_inline(border=0, dark='#1a1a1a', omitsize=True)
 SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>'
 BARS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
 
 def path(lang, key=None):
-    return ('ar/' if lang == 'ar' else '') + (SERVICES[key]['slug'] + '/' if key else '')
+    slug = STORY['slug'] if key == 'story' else SERVICES[key]['slug'] if key else ''
+    return ('ar/' if lang == 'ar' else '') + (slug + '/' if slug else '')
 
 class Page:
     def __init__(s, lang, key=None):
@@ -69,7 +71,7 @@ class Page:
         items = [('services', 'الخدمات', 'Services'), ('work', 'الأعمال', 'Work'), ('about', 'الخبرة', 'Experience'), ('contact', 'تواصل', 'Contact')]
         nav = ''.join(f'<a href="{"" if i == "contact" else h}#{i}">{s.L(a, e)}</a>' for i, a, e in items)
         other = 'en' if s.ar else 'ar'
-        return f'''<header class="top {s.key or ""}"><div class="wrap">
+        return f'''<header class="top {"pos" if s.key == "story" else s.key or ""}"><div class="wrap">
 <a class="brand" href="{s.to()}">{s.L('علي عباس', 'Ali Abbas')}</a>
 <nav class="nav" id="nav" aria-label="{s.L('أقسام الموقع', 'Sections')}">{nav}</nav>
 <div class="tools">
@@ -107,6 +109,7 @@ class Page:
 '''
     def footer(s):
         soc = ''.join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n, u in SOCIAL)
+        soc += f'<a href="{GOOGLE}" target="_blank" rel="noopener">{s.L("تقييماتي على Google", "Google reviews")}</a>'
         return f'''</main>
 <footer class="foot"><div class="wrap"><span>© {TODAY[:4]} {s.L('علي عباس، كربلاء، العراق', 'Ali Abbas, Karbala, Iraq')}</span>{soc}</div></footer>
 <script src="{s.up}assets/site.js" defer></script>
@@ -124,7 +127,7 @@ def person(p):
     return {'@type': 'Person', '@id': BASE + '#ali', 'name': p.L('علي عباس', 'Ali Abbas'), 'alternateName': p.L('Ali Abbas', 'علي عباس'), 'jobTitle': p.L('مهندس برمجيات', 'Software Engineer'), 'url': BASE + path(p.lang), 'image': BASE + 'ali.jpg', 'email': 'mailto:' + MAIL, 'telephone': PHONE,
             'address': {'@type': 'PostalAddress', 'addressLocality': p.L('كربلاء', 'Karbala'), 'addressCountry': 'IQ'},
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': p.L('جامعة كربلاء', 'University of Karbala')}, 'knowsLanguage': ['ar', 'en'],
-            'knowsAbout': ['Flutter', 'Mobile app development', 'Web development', 'Point of sale systems', 'Desktop software', 'Supabase', 'Network security'], 'sameAs': [u for _, u in SOCIAL]}
+            'knowsAbout': ['Flutter', 'Mobile app development', 'Web development', 'Point of sale systems', 'Desktop software', 'Supabase', 'Network security'], 'sameAs': [u for _, u in SOCIAL] + [GOOGLE]}
 def service(p, k):
     v = SERVICES[k]
     return {'@type': 'Service', '@id': f'{BASE}{path(p.lang, k)}#service', 'name': p.t(v['plural']), 'description': p.t(v['desc']), 'url': BASE + path(p.lang, k), 'provider': {'@id': BASE + '#ali'}, 'areaServed': {'@type': 'Country', 'name': p.L('العراق', 'Iraq')}}
@@ -164,7 +167,7 @@ def home(lang):
 <p>{L('سوق الشورجة ببغداد. كل محطة كاشير تبيع على قاعدة بيانات محلية خاصة بيها، بدون الاعتماد على الشبكة.', "Shorja market, Baghdad. Each cashier station sells on its own local database, with no network dependency.")}</p>
 <ul><li>{L('مزامنة مشفّرة بين المحطات عبر USB أو الشبكة المحلية', 'Encrypted sync between stations over USB or LAN')}</li><li>{L('وصولات حرارية بالعربي وفواتير A4', 'Arabic thermal receipts and A4 invoices')}</li><li>{L('ربط الميزان، وسجل تدقيق، ومرتجعات بسعر وقت البيع', 'Scale integration, audit trail and refunds at the original price')}</li></ul>
 <p class="tech">Flutter Desktop, Riverpod 2, Drift, SQLite, AES-256-GCM</p>
-<p class="lk"><a href="{p.to('pos')}">{L('كيف يشتغل نظام الكاشير', 'How the cashier system works')}</a></p></div></div></article>
+<p class="lk"><a href="{p.to('pos')}">{L('كيف يشتغل نظام الكاشير', 'How the cashier system works')}</a><a href="{p.to('story')}">{L('قصة هذا النظام', 'The story behind it')}</a></p></div></div></article>
 <article class="show theta"><div class="wrap">
 <div><h3>{L('ThetaLook، تطبيق عناية بالبشرة بالذكاء الاصطناعي', 'ThetaLook, an AI skincare app')}</h3>
 <p>{L('منشور على Google Play و App Store. أبني وأطلق ميزاته بـ Flutter وأدير خادم Supabase في بيئة التشغيل.', 'Live on Google Play and the App Store. I build and ship its Flutter features and run the Supabase backend in production.')}</p>
@@ -194,6 +197,7 @@ def svc(lang, k):
     graph = [person(p), service(p, k), {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': L('الرئيسية', 'Home'), 'item': BASE + path(lang)}, {'@type': 'ListItem', 'position': 2, 'name': t(v['plural']), 'item': BASE + p.path}]}]
     o = p.head(t(v['title']), t(v['desc']), f'{v["slug"]}-{lang}', graph) + p.header()
     media = p.screen() if v['shot'] == 'pos' else p.phones() if v['shot'] == 'theta' else ''
+    story = f'<p><a class="more" href="{p.to("story")}">{t(STORY["more"])}</a></p>' if k == 'pos' else ''
     lk = f'<p class="lk">{p.stores()}</p>' if v['shot'] == 'theta' else ''
     o += f'''<main id="main">
 <section class="shero {k}{' has' if media else ''}"><div class="wrap">
@@ -201,13 +205,42 @@ def svc(lang, k):
 <div class="in"><div><h1>{t(v['h1'])}</h1><p>{t(v['lead'])}</p>
 <div class="go"><a class="btn gold wa" href="https://wa.me/9647854870424">{L('اسألني على واتساب', 'Ask me on WhatsApp')}</a></div>{lk}</div>{media}</div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>{t(v['incl_h'])}</h2></div>{p.invoice([(t(a), t(b)) for a, b in v['incl']])}</div></section>
-<section class="sec sheet pink"><div class="wrap case"><h2>{t(v['case_h'])}</h2><div>{''.join(f'<p>{t(c)}</p>' for c in v['case'])}</div></div></section>
+<section class="sec sheet pink"><div class="wrap case"><h2>{t(v['case_h'])}</h2><div>{''.join(f'<p>{t(c)}</p>' for c in v['case'])}{story}</div></div></section>
 {p.faq(v['faq'])}<nav class="wrap other" aria-label="{L('خدمات ثانية', 'Other services')}" style="padding-bottom:clamp(56px,7vw,96px)"><span>{L('أبني أيضاً:', 'I also build:')}</span>{''.join(f'<a href="{p.to(x)}">{t(SERVICES[x]["plural"])}</a>' for x in ORDER if x != k)}</nav>
 '''
     o += p.contact(k) + p.footer()
     return p, o
 
-pages = [home(l) for l in ('en', 'ar')] + [svc(l, k) for k in ORDER for l in ('en', 'ar')]
+def story(lang):
+    p = Page(lang, 'story'); v = STORY; t, L = p.t, p.L
+    pub = '2026-12-22'
+    graph = [person(p), {'@type': 'Article', 'headline': t(v['h1']), 'description': t(v['desc']), 'inLanguage': lang, 'url': BASE + p.path, 'mainEntityOfPage': BASE + p.path, 'image': [BASE + 'work/pos-screen.webp', BASE + f'assets/og/shorja-story-{lang}.jpg'], 'datePublished': pub, 'dateModified': TODAY, 'author': {'@id': BASE + '#ali'}, 'publisher': {'@id': BASE + '#ali'}, 'about': {'@id': f'{BASE}{path(lang, "pos")}#service'}},
+             service(p, 'pos'),
+             {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate([(L('الرئيسية', 'Home'), path(lang)), (t(SERVICES['pos']['plural']), path(lang, 'pos')), (t(v['crumb']), p.path)], 1)]}]
+    paras = lambda k: ''.join(f'<p>{t(x)}</p>' for x in v[k])
+    hd = (L('قبل', 'Before'), L('بعد', 'After'))
+    rows = ''.join(f'<li><h3>{t(a)}</h3><p data-l="{hd[0]}">{t(b)}</p><p data-l="{hd[1]}">{t(c)}</p></li>' for a, b, c in v['ba'])
+    goods = [(L('جذاب', 'Jathab'), L('نص كيلو', '½ kg'), '22.58'), (L('دارج', 'Darj'), L('1 كيلو', '1 kg'), '50.00'), (L('تراب الذهب', 'Turab Al-Dahab'), L('ربع كيلو', '¼ kg'), '8.93')]
+    slip = ''.join(f'<li><span>{a}<small>{b}</small></span><span class="ltr">${c}</span></li>' for a, b, c in goods)
+    o = p.head(t(v['title']), t(v['desc']), f'shorja-story-{lang}', graph) + p.header()
+    o += f'''<main id="main">
+<article>
+<header class="shero pos"><div class="wrap">
+<nav class="crumb" aria-label="{L('مسار الصفحة', 'Breadcrumb')}"><a href="{p.to()}">{L('الرئيسية', 'Home')}</a> / <a href="{p.to('pos')}">{t(SERVICES['pos']['plural'])}</a> / <span aria-current="page">{t(v['crumb'])}</span></nav>
+<h1>{t(v['h1'])}</h1><p>{t(v['lead'])}</p>
+<div class="wide">{p.screen()}</div></div></header>
+<section class="sec after-wide"><div class="wrap"><div class="head"><h2>{t(v['ba_h'])}</h2><p>{t(v['ba_p'])}</p></div>
+<ul class="inv ba"><li class="hd"><span></span><span>{hd[0]}</span><span>{hd[1]}</span></li>{rows}</ul></div></section>
+<section class="sec sheet pink"><div class="wrap story"><div><h2>{t(v['pr_h'])}</h2>{paras('pr')}</div>
+<figure><div class="slip"><b>{L('وصل بيع', 'Sales receipt')}</b><ul>{slip}</ul><p><span>{L('المجموع', 'Total')}</span><span class="ltr">$81.51</span></p></div><figcaption>{t(v['slip_note'])}</figcaption></figure></div></section>
+<section class="sec"><div class="wrap case"><h2>{t(v['sy_h'])}</h2><div>{paras('sy')}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap case"><h2>{t(v['ask_h'])}</h2><div><p>{t(v['ask_p'])}</p><ul class="ticks">{''.join(f'<li>{t(x)}</li>' for x in v['ask'])}</ul></div></div></section>
+</article>
+'''
+    o += p.contact('pos') + p.footer()
+    return p, o
+
+pages = [home(l) for l in ('en', 'ar')] + [svc(l, k) for k in ORDER for l in ('en', 'ar')] + [story(l) for l in ('en', 'ar')]
 for p, html in pages:
     if p.ar:  # keep a lone waw/baa attached to the word after it
         h, b = html.split('<body>', 1); html = h + '<body>' + b.replace(' و ', ' و&nbsp;').replace('بـ ', 'بـ&nbsp;')
@@ -227,9 +260,12 @@ Contact: WhatsApp {PHONE}, email {MAIL}
 ''' + ''.join(f"- [{en(k)['plural'][1]}]({BASE}{path('en', k)}): {en(k)['short'][1]}\n" for k in ORDER) + '\n## الخدمات (العربية)\n\n' + ''.join(f"- [{en(k)['plural'][0]}]({BASE}{path('ar', k)}): {en(k)['short'][0]}\n" for k in ORDER) + f'''
 ## Profile
 
+- [Case study: from paper and Excel to a cashier system, Shorja, Baghdad]({BASE}{path('en', 'story')})
+- [قصة نظام كاشير تاجر عطور في الشورجة]({BASE}{path('ar', 'story')})
 - [Home, English]({BASE}): work, experience, skills and certificates
 - [الرئيسية، العربية]({BASE}ar/): الأعمال والخبرة والمهارات
 - [CV (PDF)]({BASE}Ali_Abbas_CV.pdf)
+- [Google Business Profile]({GOOGLE})
 - [LinkedIn](https://www.linkedin.com/in/aliabbas24/)
 - [ThetaLook on Google Play]({GP})
 - [ThetaLook on the App Store]({AS})
