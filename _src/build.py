@@ -56,7 +56,7 @@ class Page:
 <meta property="og:locale" content="{s.L('ar_IQ', 'en_US')}">
 <meta property="og:locale:alternate" content="{s.L('en_US', 'ar_IQ')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16309a">
+<meta name="theme-color" content="#263a66">
 <link rel="icon" href="{s.up}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{s.up}assets/icon-180.png">
 {''.join(f'<link rel="preload" href="{s.up}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' + chr(10) for f in pre)}<link rel="stylesheet" href="{s.up}assets/site.css">
