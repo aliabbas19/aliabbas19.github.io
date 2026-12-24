@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """يولّد كل صفحات الموقع من content.py. التشغيل: pip install segno ثم python3 _src/build.py"""
+import hashlib
 import json, datetime, sys
 from pathlib import Path
 from html import escape as E
@@ -15,6 +16,8 @@ PHONE = '+9647854870424'; MAIL = 'ali.abbas.it630@gmail.com'
 GP = 'https://play.google.com/store/apps/details?id=com.greenstorm.thetalook'; AS = 'https://apps.apple.com/app/id6765642789'
 GOOGLE = 'https://www.google.com/maps?cid=9435561757069539413'
 SOCIAL = [('LinkedIn', 'https://www.linkedin.com/in/aliabbas24/'), ('GitHub', 'https://github.com/aliabbas19'), ('Instagram', 'https://www.instagram.com/ali_abbas_2_/'), ('TikTok', 'https://www.tiktok.com/@ali_abbas_2_')]
+# short fingerprint of each asset, so browsers fetch the new file as soon as it changes
+VER = {f: hashlib.md5((Path(__file__).resolve().parent.parent / 'assets' / f).read_bytes()).hexdigest()[:8] for f in ('site.css', 'site.js')}
 QR = segno.make('https://wa.me/9647854870424', error='m').svg_inline(border=0, dark='#1a1a1a', omitsize=True)
 SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>'
 BARS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
@@ -59,7 +62,7 @@ class Page:
 <meta name="theme-color" content="#263a66">
 <link rel="icon" href="{s.up}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{s.up}assets/icon-180.png">
-{''.join(f'<link rel="preload" href="{s.up}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' + chr(10) for f in pre)}<link rel="stylesheet" href="{s.up}assets/site.css">
+{''.join(f'<link rel="preload" href="{s.up}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' + chr(10) for f in pre)}<link rel="stylesheet" href="{s.up}assets/site.css?v={VER['site.css']}">
 <script>(function(d){{{redirect}d.classList.add('js');try{{var t=localStorage.getItem('aa-theme');if(t)d.dataset.theme=t}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))}</script>
 </head>
@@ -112,7 +115,7 @@ class Page:
         soc += f'<a href="{GOOGLE}" target="_blank" rel="noopener">{s.L("تقييماتي على Google", "Google reviews")}</a>'
         return f'''</main>
 <footer class="foot"><div class="wrap"><span>© {TODAY[:4]} {s.L('علي عباس، كربلاء، العراق', 'Ali Abbas, Karbala, Iraq')}</span>{soc}</div></footer>
-<script src="{s.up}assets/site.js" defer></script>
+<script src="{s.up}assets/site.js?v={VER['site.js']}" defer></script>
 </body>
 </html>
 '''
